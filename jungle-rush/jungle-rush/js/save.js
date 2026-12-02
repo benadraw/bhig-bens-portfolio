@@ -1,0 +1,1 @@
+const key='jungleRushSave';const def={unlocked:1,completed:0,high:0,coins:0,settings:{master:.8,music:.5,sfx:.8,shake:true,difficulty:'normal'}};export function loadSave(){try{return {...def,...JSON.parse(localStorage.getItem(key)||'{}')}}catch{return {...def}}}export function save(s){localStorage.setItem(key,JSON.stringify(s))}

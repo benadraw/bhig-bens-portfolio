@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fling Fury</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{margin:0;background:#14203f;font-family:"Trebuchet MS",Arial,sans-serif;color:#fff}
+#wrap{max-width:960px;margin:0 auto;position:relative}
+canvas{width:100%;display:block;touch-action:none;border-radius:10px}
+#hud{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;font-weight:bold;text-shadow:0 2px 0 #0006}
+button{pointer-events:auto;background:#f5b82e;border:3px solid #a8621c;border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer}
+#ov{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:#0008;border-radius:10px;text-align:center}
+#ov h1{font-size:clamp(28px,7vw,56px);margin:0 0 8px;color:#ffd84a;text-shadow:0 4px 0 #a8621c}
+#ov button{width:auto;height:auto;border-radius:12px;padding:10px 24px;font-size:20px;font-weight:bold;margin-top:12px}
+#os{white-space:pre-line;font-size:20px}
+#lv{text-align:center;line-height:1.2}#lv small{font-weight:normal}
+p.t{text-align:center;opacity:.8;margin:8px}
+</style></head><body>
+<div id="wrap">
+<canvas id="c" width="960" height="540"></canvas>
+<div id="hud"><button id="rs" title="Restart">↻</button><div id="lv"></div><div id="sc"></div></div>
+<div id="ov"><h1 id="ot"></h1><div id="os"></div><button id="ob"></button></div>
+</div>
+<p class="t">Drag back and release to fling. Tap mid-flight to trigger a bird's power-up. Levels get tougher every 5!</p>
+<script>
+const {Engine,Bodies,Body,Composite,Constraint,Events,Vector}=Matter;
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),W=960,H=540,GY=470,A={x:170,y:375};
+const engine=Engine.create();engine.gravity.y=1.2;
+let items=[],pigs=[],bird=null,elastic=null,queue=[],extras=[],booms=[],gn=0,score=0,lvl=0,frame=0,state='play',drag=false,endT=0,total=0;
+const MAT={wood:{hp:45,c:'#e8a44a',s:'#a8621c',d:.002},ice:{hp:18,c:'#bfe8f7',s:'#6fb6d4',d:.001},stone:{hp:140,c:'#9a9ea6',s:'#5d6168',d:.004}};
+function blk(t,x,y,w,h){const b=Bodies.rectangle(x,y,w,h,{friction:.7,density:MAT[t].d,restitution:.05});b.kind='blk';b.mat=t;b.hp=MAT[t].hp;b.w=w;b.h=h;items.push(b);return b}
+function pig(x,y){const b=Bodies.circle(x,y,15,{density:.0015,friction:.6,restitution:.1});b.kind='pig';b.hp=22;pigs.push(b);items.push(b)}
+function tower(x,n,m,top){for(let i=0;i<n;i++){const y=GY-i*72,mm=Array.isArray(m)?m[i]:m;blk(mm,x-32,y-31,14,62);blk(mm,x+32,y-31,14,62);blk(mm,x,y-69,92,14);pig(x,y-16)}
+ if(top)pig(x,GY-n*72-15)}
+const TN=['Rookie','Builder','Fortress','Warlord','Legend'];
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gen(n){const t=Math.floor(n/5),r=rng(n*7919+13);
+ const k=Math.min(4,1+Math.floor(n/4)),fl=Math.min(3,1+Math.floor(n/7));
+ const pool=t==0?['wood','ice']:t==1?['wood','ice','wood','stone']:['wood','stone','stone','ice'];
+ for(let i=0;i<k;i++){const x=k==1?740:600+i*290/(k-1),f=Math.max(1,fl-(r()<.4?1:0)),m=[];
+  for(let q=0;q<f;q++)m.push(pool[r()*pool.length|0]);
+  tower(x,f,m,t>0&&r()<.3+.1*t)}
+ if(t>=1)blk('stone',535,GY-35,22,70);
+ if(t>=3)blk('stone',500,GY-35,22,70)}
+function load(n){lvl=n;Composite.clear(engine.world);items=[];pigs=[];bird=null;frame=0;gn++;state='play';score=0;extras=[];booms=[];drag=false;queue=mkq(n);
+ const g=Bodies.rectangle(W/2,GY+40,W*3,80,{isStatic:true,friction:1});g.kind='ground';Composite.add(engine.world,g);
+ gen(n);Composite.add(engine.world,items);total=pigs.length;nextBird();
+ document.getElementById('ov').style.display='none';hud()}
+const POOL=['yellow','blue','black'];
+function mkq(n){const L=['red'];for(let i=1;i<(n<5?4:3);i++)L.push(POOL[(i+n)%3]);return L}
+const BT={red:{r:16,d:.004,c:'#d92b20',k:'#7a120c',h:'Red: no power-up'},yellow:{r:15,d:.004,c:'#f6cf1d',k:'#8a6b00',h:'Yellow: tap in flight = speed boost'},blue:{r:11,d:.003,c:'#3a9be6',k:'#15528a',h:'Blue: tap in flight = split in 3'},black:{r:19,d:.006,c:'#2a2a2e',k:'#000',h:'Black: tap = explode (or after impact)'}};
+function hud(h){document.getElementById('lv').innerHTML='Level '+(lvl+1)+' &middot; '+TN[Math.min(4,Math.floor(lvl/5))]+'<br><small>'+(h||'')+'</small>'}
+function later(ms){const g=gn;setTimeout(()=>{if(state==='play'&&g===gn&&!bird)nextBird()},ms)}
+function power(){if(!bird||!bird.fired||bird.used||elastic.bodyB)return;bird.used=true;const v=bird.velocity,p=bird.position;
+ if(bird.ty==='yellow')Body.setVelocity(bird,Vector.mult(v,2.2));
+ if(bird.ty==='blue')for(const a of[-.3,.3]){const e=Bodies.circle(p.x,p.y,10,{density:.003,restitution:.4});e.kind='bird';e.born=frame;Body.setVelocity(e,Vector.rotate(v,a));extras.push(e);Composite.add(engine.world,e)}
+ if(bird.ty==='black')boom()}
+function boom(){const p=bird.position;for(const o of items){const d=Vector.sub(o.position,p),m=Vector.magnitude(d);if(m<130&&m>0){o.hp-=260*(1-m/130);Body.applyForce(o,o.position,Vector.mult(Vector.normalise(d),.05*o.mass*(1-m/130)))}}
+ booms.push({x:p.x,y:p.y,t:frame});Composite.remove(engine.world,bird);bird=null;endT=frame;later(700)}
+function nextBird(){if(!queue.length){bird=null;endT=frame;hud();return}
+ const ty=queue.shift(),T=BT[ty];bird=Bodies.circle(A.x,A.y,T.r,{density:T.d,restitution:.4,friction:.6});bird.kind='bird';bird.ty=ty;bird.fired=false;bird.used=false;hud(T.h);
+ elastic=Constraint.create({pointA:A,bodyB:bird,stiffness:.05,length:1});Composite.add(engine.world,[bird,elastic])}
+Events.on(engine,'collisionStart',e=>{if(frame<60)return;
+ for(const p of e.pairs){const a=p.bodyA,b=p.bodyB,v=Vector.magnitude(Vector.sub(a.velocity,b.velocity));if(v<2.5)continue;for(const x of[a,b])if(x.ty==='black'&&!x.fuse)x.fuse=frame+45;
+  for(const [x,o] of [[a,b],[b,a]]){if(x.hp===undefined)continue;x.hp-=v*(o.kind==='bird'?2.5:o.kind==='ground'?1:1.6)}}});
+Events.on(engine,'afterUpdate',()=>{frame++;
+ if(bird&&bird.fired&&elastic.bodyB&&Vector.magnitude(Vector.sub(bird.position,A))<24){elastic.bodyB=null;bird.t0=frame}
+ if(bird&&bird.ty==='black'&&bird.fuse&&frame>=bird.fuse)boom();
+ extras=extras.filter(e=>{if(e.position.y>650||e.position.x>1100||frame-e.born>500){Composite.remove(engine.world,e);return false}return true});
+ for(const b of items.slice()){const out=b.position.x>1200||b.position.y>700;
+  if(b.hp<=0||out){if(!out)score+=b.kind==='pig'?5000:500;Composite.remove(engine.world,b);items=items.filter(i=>i!==b);pigs=pigs.filter(i=>i!==b);b.dead=true}}
+ if(bird&&bird.fired&&!elastic.bodyB){const sp=Vector.magnitude(bird.velocity);bird.still=sp<.4?(bird.still||0)+1:0;
+  if(bird.still>80||frame-bird.t0>700||bird.position.x>1100||bird.position.y>650){Composite.remove(engine.world,bird);bird=null;later(500);endT=frame}}
+ if(state==='play'){
+  if(!pigs.length){state='won';const bonus=(queue.length+(bird?1:0))*10000;score+=bonus;finish(true)}
+  else if(!bird&&!queue.length&&frame-endT>120){state='lost';finish(false)}}});
+function finish(w){const o=document.getElementById('ov');o.style.display='flex';
+ document.getElementById('ot').textContent=w?'Level Cleared!':'Out of Birds!';
+ document.getElementById('os').textContent='Score: '+score+(w&&(lvl+1)%5==0?'\n🔥 Tier cleared! Next up: '+TN[Math.min(4,(lvl+1)/5)]+' (harder!)':'');
+ const b=document.getElementById('ob');b.textContent=w?'Next Level ▶':'Try Again';
+ b.onclick=()=>load(w?lvl+1:lvl)}
+document.getElementById('rs').onclick=()=>load(lvl);
+// input
+function pt(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+cv.addEventListener('pointerdown',e=>{if(bird&&bird.fired){power();return}if(!bird)return;const p=pt(e);if(Vector.magnitude(Vector.sub(p,bird.position))<50){drag=true;Body.setStatic(bird,true);cv.setPointerCapture(e.pointerId)}});
+cv.addEventListener('pointermove',e=>{if(!drag)return;let d=Vector.sub(pt(e),A);const m=Vector.magnitude(d);if(m>95)d=Vector.mult(Vector.normalise(d),95);
+ if(d.x>30)d.x=30;Body.setPosition(bird,Vector.add(A,d))});
+function rel(){if(!drag)return;drag=false;Body.setStatic(bird,false);bird.fired=true}
+cv.addEventListener('pointerup',rel);cv.addEventListener('pointercancel',rel);
+// art
+const ground=document.createElement('canvas');ground.width=W;ground.height=H-GY;
+(()=>{const g=ground.getContext('2d');g.fillStyle='#1f2f78';g.fillRect(0,0,W,H);g.strokeStyle='#2e47a6';g.lineWidth=3;
+ for(let y=22;y<H-GY;y+=30)for(let x=(y/30%2)*22;x<W;x+=44){g.beginPath();for(let k=0;k<6;k++){const a=k*Math.PI/3+.5;g.lineTo(x+18*Math.cos(a),y+18*Math.sin(a))}g.closePath();g.stroke()}
+ g.fillStyle='#6cc417';g.fillRect(0,0,W,12);g.fillStyle='#4f9d0c';g.fillRect(0,10,W,4);
+ g.fillStyle='#6cc417';for(let x=0;x<W;x+=7){g.beginPath();g.moveTo(x,2);g.lineTo(x+3,-10-(x*7%9));g.lineTo(x+6,2);g.fill()}})();
+function bg(){const s=ctx.createLinearGradient(0,0,0,GY);s.addColorStop(0,'#7cc6e4');s.addColorStop(1,'#e8f7fb');ctx.fillStyle=s;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#ffffff99';ctx.beginPath();ctx.moveTo(0,90);for(let x=0;x<=W;x+=120){ctx.quadraticCurveTo(x+60,50,x+120,90)}ctx.lineTo(W,0);ctx.lineTo(0,0);ctx.fill();
+ ctx.fillStyle='#a9b8ee';for(const [x,h] of [[80,120],[300,170],[520,110],[780,150],[920,100]]){ctx.fillRect(x-14,GY-h,28,h);ctx.beginPath();ctx.ellipse(x,GY-h,46,34,0,0,7);ctx.fill()}}
+function drawBlk(b){ctx.save();ctx.translate(b.position.x,b.position.y);ctx.rotate(b.angle);const m=MAT[b.mat],dmg=1-Math.max(b.hp,0)/m.hp;
+ ctx.fillStyle=m.c;ctx.strokeStyle=m.s;ctx.lineWidth=3;ctx.fillRect(-b.w/2,-b.h/2,b.w,b.h);ctx.strokeRect(-b.w/2,-b.h/2,b.w,b.h);
+ ctx.lineWidth=1.5;ctx.beginPath();if(b.mat==='wood'){ctx.moveTo(-b.w/2+4,0);ctx.lineTo(b.w/2-4,0)}if(b.mat==='ice'){ctx.moveTo(-b.w/2+3,-b.h/2+5);ctx.lineTo(-b.w/2+12,-b.h/2+3)}ctx.stroke();
+ if(dmg>.3){ctx.strokeStyle='#0006';ctx.beginPath();ctx.moveTo(-b.w/4,-b.h/2);ctx.lineTo(0,0);ctx.lineTo(b.w/5,b.h/2);ctx.stroke()}ctx.restore()}
+function face(r,x,y,a){ctx.save();ctx.translate(x,y);ctx.rotate(a);return r}
+function drawPig(b){ctx.save();ctx.translate(b.position.x,b.position.y);ctx.rotate(b.angle);
+ ctx.fillStyle='#7bd137';ctx.strokeStyle='#3d7a12';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,15,0,7);ctx.fill();ctx.stroke();
+ ctx.beginPath();ctx.arc(-11,-10,4,0,7);ctx.arc(11,-10,4,0,7);ctx.fill();ctx.stroke();
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-5,-3,4,0,7);ctx.arc(5,-3,4,0,7);ctx.fill();
+ ctx.fillStyle='#000';ctx.beginPath();ctx.arc(-4,-3,1.6,0,7);ctx.arc(4,-3,1.6,0,7);ctx.fill();
+ ctx.fillStyle='#9be458';ctx.beginPath();ctx.ellipse(0,5,7,5,0,0,7);ctx.fill();ctx.stroke();
+ ctx.fillStyle='#3d7a12';ctx.beginPath();ctx.arc(-2.5,5,1.3,0,7);ctx.arc(2.5,5,1.3,0,7);ctx.fill();ctx.restore()}
+function drawBird(x,y,a,ty='red'){const T=BT[ty],r=T.r;ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.scale(r/16,r/16);
+ ctx.fillStyle=T.c;ctx.strokeStyle=T.k;ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,16,0,7);ctx.fill();ctx.stroke();
+ ctx.fillStyle='#f3d9b0';ctx.beginPath();ctx.ellipse(0,8,10,7,0,0,7);ctx.fill();
+ ctx.fillStyle=T.c;ctx.beginPath();ctx.moveTo(-4,-15);ctx.lineTo(-9,-24);ctx.lineTo(2,-16);ctx.moveTo(2,-16);ctx.lineTo(0,-25);ctx.lineTo(7,-14);ctx.fill();ctx.stroke();
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(2,-4,5,0,7);ctx.arc(10,-4,5,0,7);ctx.fill();
+ ctx.fillStyle='#000';ctx.beginPath();ctx.arc(4,-3,2,0,7);ctx.arc(10,-3,2,0,7);ctx.fill();
+ ctx.lineWidth=3.5;ctx.beginPath();ctx.moveTo(-1,-12);ctx.lineTo(13,-7);ctx.stroke();
+ ctx.fillStyle='#f7b21a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(10,0);ctx.lineTo(22,4);ctx.lineTo(10,8);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}
+function sling(front){ctx.strokeStyle='#5b3a1a';ctx.lineWidth=9;ctx.lineCap='round';ctx.beginPath();
+ if(!front){ctx.moveTo(A.x-10,GY);ctx.lineTo(A.x-10,A.y+45);ctx.lineTo(A.x-16,A.y-5);ctx.moveTo(A.x-10,A.y+45);ctx.lineTo(A.x+8,A.y-2)}
+ else{ctx.moveTo(A.x+8,A.y-2);ctx.lineTo(A.x+8,A.y+45);ctx.lineTo(A.x+4,GY)}ctx.stroke()}
+function band(){if(!bird||elastic.bodyB!==bird)return;ctx.strokeStyle='#3a1f0d';ctx.lineWidth=6;ctx.beginPath();
+ ctx.moveTo(A.x-14,A.y-4);ctx.lineTo(bird.position.x-6,bird.position.y);ctx.moveTo(A.x+8,A.y-2);ctx.lineTo(bird.position.x+6,bird.position.y);ctx.stroke()}
+function draw(){bg();ctx.drawImage(ground,0,GY-14);
+ sling(false);
+ for(let i=0;i<queue.length;i++)drawBird(110-i*34,GY-14,0,queue[i]);
+ band();if(bird)drawBird(bird.position.x,bird.position.y,bird.angle,bird.ty);
+ sling(true);extras.forEach(e=>drawBird(e.position.x,e.position.y,e.angle,'blue'));
+ for(const o of booms){const a=frame-o.t;if(a<22){ctx.strokeStyle='rgba(255,170,30,'+(1-a/22)+')';ctx.lineWidth=10;ctx.beginPath();ctx.arc(o.x,o.y,a*6,0,7);ctx.stroke()}}
+ for(const b of items){b.kind==='pig'?drawPig(b):drawBlk(b)}
+ document.getElementById('sc').textContent='Score '+score}
+let last=0,acc=0;
+function loop(t){acc+=Math.min(t-last,50);last=t;while(acc>=1000/60){Engine.update(engine,1000/60);acc-=1000/60}draw();requestAnimationFrame(loop)}
+load(0);requestAnimationFrame(t=>{last=t;loop(t)});
+</script></body></html>

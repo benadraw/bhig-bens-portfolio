@@ -1,0 +1,1 @@
+export class Animation{constructor(frames=[],rate=.1){this.frames=frames;this.rate=rate;this.i=0;this.t=0}update(dt){this.t+=dt;if(this.t>this.rate){this.t=0;this.i=(this.i+1)%Math.max(1,this.frames.length)}}get frame(){return this.frames[this.i]}}

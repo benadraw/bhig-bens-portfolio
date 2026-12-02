@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VELÓURA — contemporary clothing designed for everyday confidence.">
+  <meta name="theme-color" content="#11110f">
+  <title>National Jersey Store — Official Football Jerseys</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement">FREE SHIPPING ON ORDERS OVER ₦150,000 <span>•</span> NEW SEASON / 2026</div>
+
+  <header class="site-header" id="top">
+    <a class="logo" href="#top" aria-label="National Jersey Store home">NATIONAL JERSEY STORE</a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#shop">Shop</a>
+      <a href="#collection">Collection</a>
+      <a href="#story">Our Story</a>
+      <a href="#journal">Journal</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Open search">⌕</button>
+      <button class="icon-btn bag-btn" id="cartBtn" aria-label="Open shopping bag">Bag <span id="cartCount">0</span></button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#shop">Shop</a><a href="#collection">Collection</a><a href="#story">Our Story</a><a href="#journal">Journal</a>
+  </div>
+
+  <main>
+    <section class="hero">
+      <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=2200&q=85" alt="Model wearing contemporary fashion">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="eyebrow">AUTUMN / WINTER 2026</p>
+        <h1>Wear your<br><em>presence.</em></h1>
+        <p class="hero-copy">Quiet silhouettes. Strong details. Clothing made for the way you move through the world.</p>
+        <a class="btn btn-light" href="#shop">Shop the collection <span>→</span></a>
+      </div>
+      <div class="hero-scroll">SCROLL TO EXPLORE ↓</div>
+    </section>
+
+    <section class="ticker" aria-label="Brand statement">
+      <div>DESIGNED IN LAGOS <span>✦</span> MADE FOR EVERYWHERE <span>✦</span> RESPONSIBLE MATERIALS <span>✦</span> DESIGNED IN LAGOS <span>✦</span> MADE FOR EVERYWHERE</div>
+    </section>
+
+    <section class="intro section-pad" id="collection">
+      <div class="section-kicker">01 — THE COLLECTION</div>
+      <div class="intro-grid">
+        <h2>Less noise.<br><em>More character.</em></h2>
+        <div>
+          <p class="large-copy">National Jersey Store is a contemporary football jersey destination built around pieces that earn their place. Clean tailoring meets relaxed essentials, finished with considered details.</p>
+          <a class="text-link" href="#shop">Explore all pieces <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial">
+      <div class="editorial-image">
+        <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1400&q=85" alt="Editorial fashion portrait" loading="lazy">
+      </div>
+      <div class="editorial-copy">
+        <p class="eyebrow">THE NEW UNIFORM</p>
+        <h2>Everyday,<br><em>elevated.</em></h2>
+        <p>Structured where it matters. Easy everywhere else. Discover refined layers, fluid trousers and statement pieces designed to work together.</p>
+        <a class="btn btn-dark" href="#shop">Discover new arrivals <span>→</span></a>
+      </div>
+    </section>
+
+    <section class="shop section-pad" id="shop">
+      <div class="shop-head">
+        <div>
+          <div class="section-kicker">02 — SHOP</div>
+          <h2>New arrivals</h2>
+        </div>
+        <div class="filters" role="group" aria-label="Filter products">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="women">Women</button>
+          <button class="filter" data-filter="men">Men</button>
+          <button class="filter" data-filter="accessories">Accessories</button>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <article class="product-card" data-category="women">
+          <button class="product-image add-product" data-id="1" aria-label="Quick add Noir Tailored Blazer">
+            <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=900&q=80" alt="Black tailored blazer" loading="lazy">
+            <span class="badge">NEW</span><span class="quick">QUICK ADD</span>
+          </button>
+          <div class="product-info"><div><h3>Noir Tailored Blazer</h3><p>Women · Black</p></div><strong>₦145,000</strong></div>
+        </article>
+
+        <article class="product-card" data-category="men">
+          <button class="product-image add-product" data-id="2" aria-label="Quick add Sand Relaxed Shirt">
+            <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=900&q=80" alt="Neutral relaxed shirt" loading="lazy">
+            <span class="quick">QUICK ADD</span>
+          </button>
+          <div class="product-info"><div><h3>Sand Relaxed Shirt</h3><p>Men · Sand</p></div><strong>₦78,000</strong></div>
+        </article>
+
+        <article class="product-card" data-category="women">
+          <button class="product-image add-product" data-id="3" aria-label="Quick add Studio Dress">
+            <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=900&q=80" alt="Minimal black dress" loading="lazy">
+            <span class="badge">EDIT</span><span class="quick">QUICK ADD</span>
+          </button>
+          <div class="product-info"><div><h3>Studio Slip Dress</h3><p>Women · Espresso</p></div><strong>₦96,000</strong></div>
+        </article>
+
+        <article class="product-card" data-category="men">
+          <button class="product-image add-product" data-id="4" aria-label="Quick add Essential Overshirt">
+            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80" alt="Fashion overshirt" loading="lazy">
+            <span class="quick">QUICK ADD</span>
+          </button>
+          <div class="product-info"><div><h3>Essential Overshirt</h3><p>Men · Olive</p></div><strong>₦88,000</strong></div>
+        </article>
+
+        <article class="product-card" data-category="accessories">
+          <button class="product-image add-product" data-id="5" aria-label="Quick add Structured Tote">
+            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80" alt="Leather structured tote" loading="lazy">
+            <span class="quick">QUICK ADD</span>
+          </button>
+          <div class="product-info"><div><h3>Structured Tote</h3><p>Accessories · Cocoa</p></div><strong>₦72,000</strong></div>
+        </article>
+
+        <article class="product-card" data-category="women">
+          <button class="product-image add-product" data-id="6" aria-label="Quick add Wide Leg Trouser">
+            <img src="https://images.unsplash.com/photo-1506629905607-d9c297d7c1a7?auto=format&fit=crop&w=900&q=80" alt="Wide leg trousers" loading="lazy">
+            <span class="badge">BESTSELLER</span><span class="quick">QUICK ADD</span>
+          </button>
+          <div class="product-info"><div><h3>Wide-Leg Trouser</h3><p>Women · Charcoal</p></div><strong>₦82,000</strong></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="statement">
+      <div class="statement-bg"></div>
+      <div class="statement-content">
+        <p class="eyebrow">NATIONAL JERSEY STORE / 2026</p>
+        <h2>Clothes that<br><em>stay with you.</em></h2>
+        <a class="btn btn-light" href="#story">Our philosophy <span>→</span></a>
+      </div>
+    </section>
+
+    <section class="story section-pad" id="story">
+      <div class="section-kicker">03 — OUR STORY</div>
+      <div class="story-grid">
+        <div><h2>Built in Lagos.<br><em>Made to travel.</em></h2></div>
+        <div>
+          <p>National Jersey Store started with a simple idea: great clothes should feel effortless. Our collections blend modern African perspective with timeless shapes, creating pieces that can move between cities, seasons and versions of you.</p>
+          <p>We favour small-batch production, considered materials and designs that do more with less.</p>
+          <a class="text-link" href="#journal">Read our journal <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="journal section-pad" id="journal">
+      <div class="shop-head">
+        <div><div class="section-kicker">04 — JOURNAL</div><h2>From the studio</h2></div>
+        <a class="text-link" href="#top">View all <span>↗</span></a>
+      </div>
+      <div class="journal-grid">
+        <article><img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=1100&q=80" alt="Clothing in a fashion studio" loading="lazy"><p>STUDIO NOTES</p><h3>How we build a capsule wardrobe</h3></article>
+        <article><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1100&q=80" alt="Clothing store" loading="lazy"><p>THE EDIT</p><h3>Five pieces, twelve different looks</h3></article>
+        <article><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1100&q=80" alt="Fashion rack" loading="lazy"><p>FIELD NOTES</p><h3>Inside our approach to better basics</h3></article>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <div><p class="eyebrow">THE NATIONAL JERSEY STORE LETTER</p><h2>New drops.<br>Studio notes.</h2></div>
+      <form id="newsletterForm">
+        <label for="email">Your email address</label>
+        <div class="input-row"><input id="email" type="email" placeholder="you@example.com" required><button type="submit">Subscribe →</button></div>
+        <small>By subscribing, you agree to receive occasional brand updates.</small>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-main">
+      <div><a class="logo footer-logo" href="#top">NATIONAL JERSEY STORE</a><p>Contemporary clothing<br>from Lagos, for everywhere.</p></div>
+      <div><h4>SHOP</h4><a href="#shop">New arrivals</a><a href="#shop">Women</a><a href="#shop">Men</a><a href="#shop">Accessories</a></div>
+      <div><h4>HELP</h4><a href="#top">Shipping & returns</a><a href="#top">Size guide</a><a href="#top">Contact</a><a href="#top">FAQ</a></div>
+      <div><h4>FOLLOW</h4><a href="#top">Instagram</a><a href="#top">TikTok</a><a href="#top">Pinterest</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 NATIONAL JERSEY STORE. All rights reserved.</span><span>Designed for modern wardrobes.</span></div>
+  </footer>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag">
+    <div class="drawer-head"><h2>Your bag</h2><button id="closeCart" aria-label="Close cart">×</button></div>
+    <div id="cartItems" class="cart-items"><p class="empty">Your bag is empty.</p></div>
+    <div class="cart-bottom"><div><span>Subtotal</span><strong id="subtotal">₦0</strong></div><button class="checkout" id="checkoutBtn">Proceed to checkout</button><small>Checkout is ready to connect to your payment provider.</small></div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <div class="search-panel" id="searchPanel">
+    <button id="closeSearch" aria-label="Close search">×</button>
+    <div><p class="eyebrow">SEARCH VELÓURA</p><input id="searchInput" type="search" placeholder="Search products..." autofocus></div>
+  </div>
+
+  <div class="toast" id="toast">Added to bag</div>
+  <script src="script.js"></script>
+</body>
+</html>

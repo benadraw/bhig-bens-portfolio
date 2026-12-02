@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Checkout — Naija Jersey Store</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="checkout">
+
+<header id="site-header"></header>
+
+<main>
+  <div class="page-hero">
+    <div class="container">
+      <span class="eyebrow" style="color:var(--gold);">Last Step</span>
+      <h1>Checkout</h1>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="container">
+      <div class="checkout-steps">
+        <div class="step">1. Cart</div>
+        <div class="step active">2. Shipping &amp; Payment</div>
+        <div class="step">3. Confirmation</div>
+      </div>
+
+      <div class="cart-layout">
+        <div>
+          <div class="form-error" id="form-error"></div>
+
+          <form id="checkout-form" novalidate>
+            <h3 style="font-family:var(--font-display); text-transform:uppercase;">Shipping Details</h3>
+            <div class="field">
+              <label for="ship-name">Full name</label>
+              <input type="text" id="ship-name" required placeholder="Chidi Okafor" />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="ship-phone">Phone number</label>
+                <input type="tel" id="ship-phone" required placeholder="080X XXX XXXX" />
+              </div>
+              <div class="field">
+                <label for="ship-city">City</label>
+                <input type="text" id="ship-city" required placeholder="Ikeja" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="ship-address">Delivery address</label>
+              <input type="text" id="ship-address" required placeholder="Street, house number, landmark" />
+            </div>
+            <div class="field">
+              <label for="ship-state">State</label>
+              <select id="ship-state" required>
+                <option value="">Select state</option>
+                <option>Lagos</option><option>Abuja (FCT)</option><option>Rivers</option>
+                <option>Kano</option><option>Oyo</option><option>Enugu</option>
+                <option>Delta</option><option>Kaduna</option><option>Anambra</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ship-payment">Payment method</label>
+              <select id="ship-payment">
+                <option>Pay on Delivery</option>
+                <option>Bank Transfer</option>
+                <option>Card Payment</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="place-order-btn">Place order</button>
+          </form>
+
+          <div class="empty-state" id="order-success" style="display:none; margin-top:24px;">
+            <div class="number-badge" style="margin:0 auto 16px;">✓</div>
+            <h3>Order placed!</h3>
+            <p style="color:var(--ink-soft); margin: 8px 0 22px;">We've received your order and will reach out to confirm delivery.</p>
+            <a href="products.html" class="btn btn-primary">Continue shopping</a>
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <h3 style="font-family:var(--font-display); text-transform:uppercase; margin-top:0;">Order Summary</h3>
+          <div id="checkout-summary"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="js/app.js"></script>
+<script src="js/darkmode.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cart.js"></script>
+</body>
+</html>

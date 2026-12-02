@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Naija Jersey Store — Official-Style Super Eagles Kits</title>
+<meta name="description" content="Shop home, away, third and retro Super Eagles jerseys. Fast delivery across Nigeria." />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="home">
+
+<header id="site-header"></header>
+
+<main>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-copy">
+        <span class="eyebrow">Green &amp; White, Worn With Pride</span>
+        <h1>WEAR THE<br><span class="stroke">EAGLES</span><br>CREST</h1>
+        <p class="lede">Home, away, third and retro Super Eagles jerseys — sized for the whole family and shipped nationwide, from Lagos to Kano.</p>
+        <div class="hero-actions">
+          <a href="products.html" class="btn btn-gold">Shop the collection</a>
+          <a href="products.html?category=retro" class="btn btn-outline" style="border-color:#fff; color:#fff;">Browse retro kits</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>18k+</strong><span>Jerseys sold</span></div>
+          <div class="stat"><strong>36</strong><span>States delivered to</span></div>
+          <div class="stat"><strong>4.8★</strong><span>Average rating</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="jersey-stage" id="hero-jersey"></div>
+        <div class="number-tag">#10 Match Ready</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block tight">
+    <div class="container">
+      <div class="cat-strip" style="justify-content:center;">
+        <a href="products.html?category=home" class="cat-pill">Home Kits</a>
+        <a href="products.html?category=away" class="cat-pill">Away Kits</a>
+        <a href="products.html?category=third" class="cat-pill">Third Kits</a>
+        <a href="products.html?category=retro" class="cat-pill">Retro</a>
+        <a href="products.html?category=goalkeeper" class="cat-pill">Goalkeeper</a>
+        <a href="products.html?category=kids" class="cat-pill">Kids</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Fan Favourites</span>
+          <h2>Featured Jerseys</h2>
+          <p>The kits our supporters reach for first — match-day quality, everyday comfort.</p>
+        </div>
+        <a href="products.html" class="btn btn-outline btn-sm">View all jerseys</a>
+      </div>
+      <div class="product-grid" id="featured-grid">
+        <p style="color:var(--ink-soft)">Loading jerseys…</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="container" style="display:grid; grid-template-columns:repeat(3,1fr); gap:28px;">
+      <div>
+        <div class="number-badge">01</div>
+        <h3 style="margin:14px 0 8px;">Authentic Fit &amp; Feel</h3>
+        <p style="color:var(--ink-soft); line-height:1.6;">Breathable match-grade fabric cut true to size, with reinforced seams for the terrace and the pitch.</p>
+      </div>
+      <div>
+        <div class="number-badge">02</div>
+        <h3 style="margin:14px 0 8px;">Nationwide Delivery</h3>
+        <p style="color:var(--ink-soft); line-height:1.6;">We ship to all 36 states, with pay-on-delivery available in major cities.</p>
+      </div>
+      <div>
+        <div class="number-badge">03</div>
+        <h3 style="margin:14px 0 8px;">Easy Returns</h3>
+        <p style="color:var(--ink-soft); line-height:1.6;">Wrong size? Exchange within 7 days of delivery — no stress, no wahala.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="js/app.js"></script>
+<script src="js/darkmode.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/products.js"></script>
+<script>
+  document.getElementById('hero-jersey').innerHTML = renderJerseySVG('white', '10');
+</script>
+</body>
+</html>

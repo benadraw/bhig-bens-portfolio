@@ -1,0 +1,2 @@
+export function hit(a,b){return a.x<b.x+b.width&&a.x+a.width>b.x&&a.y<b.y+b.height&&a.y+a.height>b.y}
+export function resolveActor(a,platforms,dt,oneWay=true){a.grounded=false;a.x+=a.vx*dt;for(const p of platforms){if(hit(a,p)){if(a.vx>0)a.x=p.x-a.width;else if(a.vx<0)a.x=p.x+p.width;a.vx=0}}a.y+=a.vy*dt;for(const p of platforms){if(!oneWay&&p.oneWay)continue;if(hit(a,p)){if(a.vy>=0&&a.y+a.height-a.vy*dt<=p.y+10){a.y=p.y-a.height;a.vy=0;a.grounded=true}else if(!p.oneWay&&a.vy<0&&a.y-a.vy*dt>=p.y+p.height){a.y=p.y+p.height;a.vy=0}}}return a.grounded}
